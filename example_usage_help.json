@@ -1,0 +1,48 @@
+{
+  "description": "Example MCP server that exposes weather data tools. Replace this JSON with the real shape of your server's tool usage spec.",
+  "recommended_workflow": [
+    "Use list_stations to find weather stations near a target location",
+    "Use get_station_metadata for the chosen station to see what variables it reports",
+    "Use query_observations with the variable IDs to retrieve the actual readings"
+  ],
+  "important_instructions_to_agent": [
+    "Always confirm the station's reporting variables before running queries",
+    "When the user gives a city, pick the station with the closest coordinates",
+    "Return timestamps in the user's local timezone unless they ask otherwise"
+  ],
+  "common_mistakes": [
+    "Calling query_observations before confirming the variable IDs the station actually reports",
+    "Filtering out observations marked as 'preliminary' without telling the user",
+    "Mixing units between stations without converting"
+  ],
+  "query_parameters": {
+    "required": [
+      {
+        "name": "station_id",
+        "type": "string",
+        "meaning": "The identifier returned by list_stations",
+        "usage": "Pass this to get_station_metadata and query_observations"
+      },
+      {
+        "name": "variable_ids",
+        "type": "list[string]",
+        "meaning": "Which variables to retrieve",
+        "usage": "Pass as a list; the server accepts batched queries"
+      }
+    ],
+    "optional": [
+      {
+        "name": "start",
+        "type": "string",
+        "meaning": "Start of the query window",
+        "format": "ISO 8601"
+      },
+      {
+        "name": "end",
+        "type": "string",
+        "meaning": "End of the query window",
+        "format": "ISO 8601"
+      }
+    ]
+  }
+}

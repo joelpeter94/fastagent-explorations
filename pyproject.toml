@@ -1,0 +1,8 @@
+[project]
+name = "fastagent-explorations"
+version = "0.1.0"
+description = "Four organizational patterns for building MCP-powered AI agents with FastAgent: basic, markdown-instructions, JSON-driven, and logged."
+requires-python = ">=3.10"
+dependencies = [
+    "fast-agent-mcp>=0.2",
+]

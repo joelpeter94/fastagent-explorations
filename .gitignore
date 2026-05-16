@@ -1,0 +1,11 @@
+fastagent.secrets.yaml
+fastagent.jsonl
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.claude/
+.cursor/
